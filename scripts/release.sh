@@ -43,14 +43,14 @@
 # this script, so the script refuses to run with that variable set.
 #
 # PLACEHOLDERS the owner fills in before the first real release:
-#   - The GitHub repository that hosts releases, lubelski/meeting-agenda-clock by default. It
+#   - The GitHub repository that hosts releases, structuralists/meeting-agenda-clock by default. It
 #     does not exist yet. It must be public, because installed copies fetch the feed and the
 #     zip without signing in.
 #   - scripts/sparkle-public-key.txt, the public EdDSA key. Not in the repo yet.
 #
 # Environment, all optional:
 #   MEETING_AGENDA_CLOCK_RELEASE_REPO     The GitHub repository that hosts releases. Defaults to
-#                                 lubelski/meeting-agenda-clock. Installed copies download the feed
+#                                 structuralists/meeting-agenda-clock. Installed copies download the feed
 #                                 and the zip without signing in, so it must be public.
 #   NOTARY_KEY_FILE               The API key's .p8 file, its key ID, and its issuer ID.
 #   NOTARY_KEY_ID                 Used only when all three are set, ahead of the conf file.
@@ -84,7 +84,7 @@ fi
 [[ "${MEETING_AGENDA_CLOCK_APP_STORE:-}" == "1" ]] \
   && { echo "error: release.sh releases the Sparkle build. Unset MEETING_AGENDA_CLOCK_APP_STORE." >&2; exit 2; }
 
-REPO="${MEETING_AGENDA_CLOCK_RELEASE_REPO:-lubelski/meeting-agenda-clock}"
+REPO="${MEETING_AGENDA_CLOCK_RELEASE_REPO:-structuralists/meeting-agenda-clock}"
 NOTARY_PROFILE="${MEETING_AGENDA_CLOCK_NOTARY_PROFILE:-AIMeter}"
 TAG="v$VERSION"
 SPARKLE_BIN=.build/artifacts/sparkle/Sparkle/bin
